@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  orders    Order[]
+}
+enum Category {
+  SNKRS
+  CAPS
+  APPAREL
+}
+
+enum Condition {
+  NEW
+  USED
+}
+
+model Product {
+  id          String     @id @default(cuid())
+  name        String     @unique
+  description String?
+  price       Float
+  imageUrl    String?
+  category    Category   @default(SNKRS)   // 👈 defecto para que migre sin errores
+  condition   Condition  @default(NEW)     // 👈 defecto para que migre sin errores
+  createdAt   DateTime   @default(now())
+  orders      Order[]
+}
+
+
+model Order {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  product   Product  @relation(fields: [productId], references: [id])
+  productId String
+  quantity  Int
+  createdAt DateTime @default(now())
+}
