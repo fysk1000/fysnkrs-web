@@ -21,7 +21,7 @@ export default function Navbar() {
             </Link>
           </li>
           <li><Link href="/cuenta">Cuenta</Link></li>
-          <li><Link href="/carrito">Carrito</Link></li>
+          <li><Link href="/carrito">carrito</Link></li>
         </ul>
       </nav>
     </header>

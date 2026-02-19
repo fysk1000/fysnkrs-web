@@ -8,11 +8,12 @@ async function main() {
   const passwordHash = await bcrypt.hash("Fysnkrs#2025", 10);
   await prisma.user.upsert({
     where: { email: "admin@fysnkrs.com" },
-    update: {},
+    update: { role: "ADMIN" },
     create: {
       email: "admin@fysnkrs.com",
       password: passwordHash, // el campo en tu schema se llama 'password'
       name: "Admin FYSNKRS",
+      role: "ADMIN", // si tienes un campo de rol, asignamos 'ADMIN'
     },
   });
 

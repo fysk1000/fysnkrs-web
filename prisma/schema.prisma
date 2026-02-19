@@ -7,14 +7,21 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum Role {
+  USER
+  ADMIN
+}
+
 model User {
   id        String   @id @default(cuid())
   email     String   @unique
   password  String
   name      String?
+  role      Role     @default(USER)  // ✅ NUEVO
   createdAt DateTime @default(now())
   orders    Order[]
 }
+
 enum Category {
   SNKRS
   CAPS
